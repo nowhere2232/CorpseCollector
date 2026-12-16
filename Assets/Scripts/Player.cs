@@ -17,10 +17,10 @@ public class Player : MonoBehaviour
         _position = Vector2.zero;
         if (Keyboard.current == null) return;
 
-        if (Keyboard.current.wKey.isPressed) _position.x += 1f;
-        if (Keyboard.current.sKey.isPressed) _position.x += 1f;
-        if (Keyboard.current.aKey.isPressed) _position.y += 1f;
-        if (Keyboard.current.dKey.isPressed) _position.y += 1f;
+        if (Keyboard.current.wKey.isPressed) _position.y += 1f;
+        if (Keyboard.current.sKey.isPressed) _position.y -= 1f;
+        if (Keyboard.current.aKey.isPressed) _position.x -= 1f;
+        if (Keyboard.current.dKey.isPressed) _position.x += 1f;
 
         _rigidbody.linearVelocity = _position.normalized * moveSpeed;
     }
