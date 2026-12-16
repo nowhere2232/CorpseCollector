@@ -1,15 +1,18 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 public class Player : MonoBehaviour
 {
     public float moveSpeed = 1f;
+    public TMP_Text hintText;
     private Rigidbody2D _rigidbody;
     private Vector2 _position;
     private Corpse _corpse;
 
     void Start()
     {
+        hintText.gameObject.SetActive(false);
         _rigidbody = GetComponent<Rigidbody2D>();
     }
 
@@ -27,6 +30,7 @@ public class Player : MonoBehaviour
         {
             _corpse.Clean();
             _corpse = null;
+            hintText.gameObject.SetActive(false);
         }
     }
 
@@ -37,12 +41,14 @@ public class Player : MonoBehaviour
 
     void TriggerEnter(Collider2D collider)
     {
+        hintText.gameObject.SetActive(true);
         Corpse corpse = collider.GetComponent<Corpse>();
         if (corpse != null) _corpse = corpse;
     }
 
     void TriggerExit(Collider2D collider)
     {
+        hintText.gameObject.SetActive(false);
         Corpse corpse = collider.GetComponent<Corpse>();
         if (corpse != null && _corpse == corpse) _corpse = null;
     }
