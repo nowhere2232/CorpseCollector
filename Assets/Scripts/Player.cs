@@ -39,14 +39,14 @@ public class Player : MonoBehaviour
         _rigidbody.linearVelocity = _position.normalized * moveSpeed;
     }
 
-    void TriggerEnter(Collider2D collider)
+    void OnTriggerEnter2D(Collider2D collider)
     {
         hintText.gameObject.SetActive(true);
         Corpse corpse = collider.GetComponent<Corpse>();
         if (corpse != null) _corpse = corpse;
     }
 
-    void TriggerExit(Collider2D collider)
+    void OnTriggerExit2D(Collider2D collider)
     {
         hintText.gameObject.SetActive(false);
         Corpse corpse = collider.GetComponent<Corpse>();
