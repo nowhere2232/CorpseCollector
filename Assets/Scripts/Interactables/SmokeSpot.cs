@@ -29,7 +29,7 @@ public class SmokeSpot : MonoBehaviour
             int index = Random.Range(0, messages.Length);
             messageText.text = messages[index];
             messageText.gameObject.SetActive(true);
-            Invoke(nameof(HideMessage), 4f);
+            Invoke(nameof(HideMessage), 3f);
         }
     }
 
